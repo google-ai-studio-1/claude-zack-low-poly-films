@@ -1,0 +1,9 @@
+# Voice and subtitles with edge-tts
+
+- Voice is always edge-tts, using the Node library @andresaya/edge-tts. Sound effects are always synthesized audio.
+- The generate call returns the audio, the duration, wordBoundaries, and sentenceBoundaries. Save all of them next to the narration, as narration.mp3 and narration.boundaries.json. The boundaries carry offsets in 100 ns ticks.
+- Generate narration.srt from the sentenceBoundaries with the library's own toSRT function. Do not hand-roll the timestamp math. One cue per sentence, with the sentence text keeping its original punctuation.
+- Verify the .srt before any render. Read it back and check that the cue count equals the sentence count, that the timings match the narration, and that no sentence is cut off or missing. If the .srt is wrong, fix it and verify again. Never render a video without a verified .srt on disk.
+- Subtitles are the full sentences from narration.srt, burned into the video. Render the active sentence in the lower third, white bold text with a dark backing, wrapping long sentences to 2 or 3 lines, timed to the .srt cues. Check in the stills that every subtitle fits inside the frame, stays legible over bright frames, and never covers a face or the action.
+- Word boundaries are for timing short beats only. The upstream engine's 1 to 3 word captions are a style element, not subtitles. Never use them as the subtitle track and never ship them as the only on-screen text. Use them only when the user explicitly asks for that short-caption style, and even then the full-sentence subtitles stay on screen.
+- Lesson learned 2026-12-02. The first lightning video shipped with only 1 to 3 word captions as the on-screen text, because the .srt was never generated even though the library could make it. Bowo rejected the fragmented subtitles, and the video had to be re-rendered as v3 with full-sentence subtitles from toSRT. Generate and verify the .srt first, every time.

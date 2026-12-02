@@ -1,0 +1,5 @@
+name: "claude-zack-low-poly-films"
+title: "Claude Zack Low Poly Films"
+description: "Make a 3D cartoon 'what if' explainer short in the Zack D. Films style, entirely in code with three.js: procedural low-poly people, props and effects, a blue studio sky, slow-motion impacts, a red force-ripple overlay, quick whip cuts and full-sentence subtitles from edge-tts timed to the voiceover, with SVG-drawn art and synthesized sound effects. Use ONLY when the user specifically asks for a zack low poly films video. Voice is edge-tts, sound effects are synthesized audio."
+category: "Video and animation"
+include_in_prompt: false
