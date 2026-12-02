@@ -1,1 +1,0 @@
-Claude Zack Low Poly Films is a skill for making 3D cartoon 'what if' explainer shorts in the Zack D. Films' style, in code with real three.js. It builds low-poly people, props and effects, a blue studio sky, slow-motion and red ripples, with edge-tts voice, full-sentence subtitles from edge-tts, and synthesized sound effects, rendered in Remotion.
